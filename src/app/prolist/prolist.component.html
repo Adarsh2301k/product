@@ -1,0 +1,40 @@
+<div class="container mt-4">
+
+  <h3 class="mb-3">Product List</h3>
+
+  <!-- No Data -->
+  <div *ngIf="products.length === 0" class="text-danger mb-2">
+    No products available
+  </div>
+
+  <!-- Table -->
+  <table class="table table-bordered" *ngIf="products.length > 0">
+
+    <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price (₹)</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>{{p.pid}}</td>
+        <td>{{p.pname}}</td>
+        <td>₹ {{p.price | number:'1.2-2'}}</td>
+        <td>
+          <button 
+            class="btn btn-danger btn-sm"
+            (click)="delete(p.pid)"
+          >
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>

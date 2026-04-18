@@ -1,0 +1,40 @@
+<div class="container mt-4">
+
+  <h3 class="mb-3">Search Product</h3>
+
+  <!-- Simple Input -->
+  <input 
+    type="text"
+    class="form-control mb-3"
+    placeholder="Search product..."
+    [(ngModel)]="searchText"
+    (input)="search()"
+  />
+
+  <!-- No Data -->
+  <div *ngIf="filtered.length === 0" class="text-danger mb-2">
+    No products found
+  </div>
+
+  <!-- Table -->
+  <table class="table table-bordered" *ngIf="filtered.length > 0">
+    
+    <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price (₹)</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of filtered">
+        <td>{{p.pid}}</td>
+        <td>{{p.pname}}</td>
+        <td>₹ {{p.price | number:'1.2-2'}}</td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>
